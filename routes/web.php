@@ -16,10 +16,10 @@ use Maatwebsite\Excel\Facades\Excel;
 */
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('main-page');
 });
 
 
 Route::get('/downloads', function(){
     return Excel::download(new MultiExport,'user-data.xlsx');
-});
+})->name('downloads');

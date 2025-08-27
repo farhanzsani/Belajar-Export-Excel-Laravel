@@ -9,8 +9,14 @@ class Users extends Model
 {
     use HasFactory;
     protected $fillable = [
+        'id',
         'name',
         'email',
         'password'
     ];
+
+    public function Data()
+    {
+        return $this->hasMany(Data::class, 'user_id');
+    }
 }

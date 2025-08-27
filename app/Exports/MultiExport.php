@@ -3,15 +3,21 @@
 namespace App\Exports;
 
 use Maatwebsite\Excel\Concerns\FromCollection;
+use Maatwebsite\Excel\Concerns\WithMultipleSheets;
+use Maatwebsite\Excel\Concerns\WithHeadings;
+use Maatwebsite\Excel\Concerns\WithMapping;
 use App\Models\Users;
 
-class MultiExport implements FromCollection
+class MultiExport implements  WithMultipleSheets
 {
     /**
     * @return \Illuminate\Support\Collection
     */
-    public function collection()
+    public function sheets() : array
     {
-        return Users::all();
+        return [
+            new UsersExport(),
+            new DataExport()
+        ];
     }
 }
